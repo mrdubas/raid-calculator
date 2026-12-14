@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>RAID Calculator</title>
+<meta name="description" content="Free RAID capacity calculator for 51 array types: RAID 0–60, ZFS RAIDZ and dRAID, Btrfs, Windows Storage Spaces, Synology SHR, Unraid and more. Shows the real usable capacity, the size Windows will report and the fault tolerance.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mrdubas.github.io/raid-calculator/">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/config.css">
+<link rel="stylesheet" href="css/result.css">
+<link rel="stylesheet" href="css/compare.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><div><i></i><i></i><i></i></div></div>
+      <div>
+        <h1 data-t="title">RAID Calculator</h1>
+        <p data-t="tagline">Real array capacity and the number Windows will show</p>
+      </div>
+    </div>
+    <div class="top-sp"></div>
+    <span class="pill" id="pillSum"></span>
+    <div id="langDD"></div>
+    <div id="themeDD"></div>
+  </header>
+
+  <main class="grid">
+    <!-- ============ CONFIG: js/ui/disks.js, js/ui/levels.js ============ -->
+    <section class="col">
+      <div class="panel config col" style="overflow:visible">
+        <div>
+          <div class="sec-h"><h2 data-t="sec.disks"></h2><span data-t="sec.disksHint"></span></div>
+          <div id="groups"></div>
+          <div class="sub-l" id="quickL"></div>
+          <div class="chips" id="presets"></div>
+          <button class="add" id="btnAdd" type="button" data-t="addGroup"></button>
+          <div class="total" id="total"></div>
+        </div>
+        <div>
+          <div class="sec-h"><h2 data-t="sec.type"></h2><span id="lvCount"></span></div>
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div class="levels" id="levels"></div>
+        </div>
+        <div id="prmSec">
+          <div class="sec-h"><h2 data-t="sec.params"></h2><span id="prmFor"></span></div>
+          <div id="params"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULT: js/ui/result.js ============ -->
+    <section class="col result">
+      <div class="panel hero">
+        <div class="hero-head">
+          <div>
+            <div class="lv-name" id="lvName"></div>
+            <div class="lv-formula" id="lvFormula"></div>
+          </div>
+          <div class="tags" id="tags"></div>
+        </div>
+        <p class="lv-desc" id="lvDesc"></p>
+        <div class="err" id="err" hidden><span id="errT"></span><button type="button" id="errFix" hidden></button></div>
+        <div class="caps">
+          <div class="cap cap-real">
+            <div class="cap-l"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="2" width="14" height="3.4" rx="1.2"/><rect x="1" y="6.3" width="14" height="3.4" rx="1.2" opacity=".65"/><rect x="1" y="10.6" width="14" height="3.4" rx="1.2" opacity=".35"/></svg><span data-t="cap.real"></span></div>
+            <div class="cap-n"><b id="nReal">—</b><span id="uReal"></span></div>
+            <small id="sReal"></small>
+          </div>
+          <div class="cap cap-win">
+            <div class="cap-l"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6.4" height="6.4"/><rect x="8.6" y="1" width="6.4" height="6.4"/><rect x="1" y="8.6" width="6.4" height="6.4"/><rect x="8.6" y="8.6" width="6.4" height="6.4"/></svg><span data-t="cap.win"></span></div>
+            <div class="cap-n"><b id="nWin">—</b><span id="uWin"></span></div>
+            <small id="sWin"></small>
+          </div>
+          <div class="cap cap-raw">
+            <div class="cap-l"><span data-t="cap.raw"></span></div>
+            <div class="cap-n"><b id="nRaw">—</b><span id="uRaw"></span></div>
+            <small id="sRaw"></small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel card okonly">
+        <div class="card-h"><h3 data-t="card.split"></h3><span id="barInfo"></span></div>
+        <div class="bar" id="bar"><i class="s-data"></i><i class="s-parity"></i><i class="s-mirror"></i><i class="s-spare"></i><i class="s-reserved"></i><i class="s-unused"></i></div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="stats okonly" id="stats"></div>
+
+      <div class="lower okonly">
+        <div class="col">
+          <div class="panel card">
+            <div class="card-h"><h3 data-t="card.viz"></h3><span id="vizInfo"></span></div>
+            <div class="viz" id="viz"></div>
+          </div>
+          <div class="panel card" id="notesCard">
+            <div class="card-h"><h3 data-t="card.notes"></h3></div>
+            <ul class="notes" id="notes"></ul>
+          </div>
+        </div>
+        <div class="panel card">
+          <div class="card-h"><h3 data-t="card.sys"></h3><span data-t="card.sysHint"></span></div>
+          <table class="sys" id="sys"></table>
+          <div class="explain" id="explain"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE: js/ui/compare.js ============ -->
+    <section class="col compare">
+      <div class="panel">
+        <div class="cmp-h">
+          <div class="sec-h"><h2 data-t="cmp.title"></h2><span id="cmpCount"></span></div>
+          <div class="cmp-ctl">
+            <button class="chip" type="button" data-f="all" data-t="cmp.all"></button>
+            <button class="chip" type="button" data-f="ok" data-t="cmp.ok"></button>
+            <div id="cmpSort"></div>
+          </div>
+        </div>
+        <div class="cmp-list" id="cmp"></div>
+        <div class="foot" data-t="foot"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<noscript><p style="padding:2rem;text-align:center">This calculator needs JavaScript.</p></noscript>
+
+<!-- engine: pure math, no DOM -->
+<script src="js/engine/layouts.js"></script>
+<script src="js/engine/levels.js"></script>
+<script src="js/engine/compute.js"></script>
+<!-- i18n: English is the built-in fallback, other languages load on demand from lang/ -->
+<script src="js/i18n.js"></script>
+<script src="lang/en.js"></script>
+<script src="js/format.js"></script>
+<script src="js/state.js"></script>
+<!-- ui -->
+<script src="js/ui/helpers.js"></script>
+<script src="js/ui/dropdown.js"></script>
+<script src="js/ui/tooltip.js"></script>
+<script src="js/ui/disks.js"></script>
+<script src="js/ui/levels.js"></script>
+<script src="js/ui/result.js"></script>
+<script src="js/ui/compare.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

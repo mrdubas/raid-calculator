@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrdubas.github.io/raid-calculator/sitemap.xml

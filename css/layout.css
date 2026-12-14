@@ -1,0 +1,39 @@
+/* App shell: header, three-column grid, panels, responsive breakpoints. */
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.85rem;min-height:100dvh;max-width:170rem;margin:0 auto;padding:.85rem 1.1rem 1.1rem}
+.top{display:flex;align-items:center;gap:.6rem .9rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0}
+.logo{width:2.4rem;height:2.4rem;border-radius:.7rem;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow);flex:none}
+.logo i{display:block;width:1.25rem;height:.3rem;border-radius:.2rem;background:var(--accent)}
+.logo i+i{margin-top:.17rem;opacity:.62}.logo i+i+i{opacity:.32}
+.brand h1{font-size:1.2rem;font-weight:700;letter-spacing:-.015em}
+.brand p{font-size:.76rem;color:var(--muted)}
+.top-sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:.45rem;height:2.15rem;padding:0 .8rem;border-radius:2rem;border:1px solid var(--line);background:var(--panel);font-size:.8rem;color:var(--muted);transition:.15s;white-space:nowrap}
+button.pill:hover{color:var(--text);border-color:var(--line2)}
+.pill b{color:var(--text);font-weight:600}
+.pill svg{width:.95rem;height:.95rem;flex:none}
+
+.grid{display:grid;gap:.85rem;min-height:0;grid-template-columns:minmax(19rem,23rem) minmax(0,1fr) minmax(19rem,24.5rem)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.col{display:flex;flex-direction:column;gap:.85rem;min-width:0;min-height:0}
+.config{padding:1rem;gap:1.1rem}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+.sec-h h2{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.sec-h span{font-size:.74rem;color:var(--faint);text-align:end}
+
+@media (min-width:1180px) and (min-height:620px){
+  .app{height:100dvh}
+  .col{overflow:auto}
+  .col.result{padding-inline-end:.15rem}
+}
+@media (max-width:1179px){
+  .grid{grid-template-columns:minmax(18rem,22rem) minmax(0,1fr)}
+  .col.compare{grid-column:1/-1}
+  .cmp-list{max-height:34rem}
+}
+@media (max-width:780px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .app{padding:.7rem}
+}
+

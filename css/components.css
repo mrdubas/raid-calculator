@@ -1,0 +1,42 @@
+/* Reusable widgets: dropdown menu (js/ui/dropdown.js) and level tooltip (js/ui/tooltip.js). */
+
+/* ---------- dropdown ---------- */
+.dd{position:relative;display:inline-flex}
+.dd-btn{cursor:pointer}
+.dd-btn .dd-val{color:var(--text);font-weight:600}
+.dd-btn .dd-chev{width:.7rem;height:.7rem;opacity:.7;transition:transform .15s}
+.dd.open .dd-btn{color:var(--text);border-color:var(--accent-line)}
+.dd.open .dd-chev{transform:rotate(180deg)}
+.dd-menu{position:absolute;z-index:60;top:calc(100% + .4rem);inset-inline-end:0;min-width:100%;max-height:min(24rem,70vh);overflow:auto;
+  padding:.3rem;display:grid;gap:.1rem;background:var(--panel);border:1px solid var(--line2);border-radius:.8rem;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.2)}
+.dd.start .dd-menu{inset-inline-end:auto;inset-inline-start:0}
+.dd-opt{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;width:100%;padding:.42rem .6rem;border-radius:.5rem;
+  font-size:.82rem;font-weight:550;color:var(--muted);text-align:start;white-space:nowrap;transition:.1s}
+.dd-opt:hover,.dd-opt:focus-visible{background:var(--panel2);color:var(--text);outline:0;box-shadow:inset 0 0 0 1px var(--line)}
+.dd-opt[aria-selected=true]{color:var(--accent);background:var(--accent-soft)}
+.dd-opt svg{width:.8rem;height:.8rem;flex:none;visibility:hidden}
+.dd-opt[aria-selected=true] svg{visibility:visible}
+/* compact variant used inside panels */
+.dd.sm .dd-btn{height:1.75rem;padding:0 .55rem;border-radius:.5rem;background:var(--panel2);font-size:.76rem;gap:.35rem}
+.dd.sm .dd-btn .dd-val{font-weight:600;color:var(--muted)}
+.dd.sm .dd-opt{font-size:.78rem;padding:.35rem .55rem}
+
+/* ---------- tooltip ---------- */
+.tip{position:fixed;z-index:80;width:min(21rem,calc(100vw - 1rem));padding:.8rem .9rem;pointer-events:none;
+  background:var(--panel);border:1px solid var(--line2);border-radius:.85rem;
+  box-shadow:0 22px 48px -14px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.2);
+  opacity:0;transform:translateY(.25rem);transition:opacity .12s,transform .12s}
+.tip.show{opacity:1;transform:none}
+.tip-h{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:.35rem}
+.tip-h b{font-size:1rem;font-weight:720;letter-spacing:-.01em}
+.tip-h span{font-size:.68rem;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.tip p{font-size:.78rem;color:var(--muted);line-height:1.42;margin:0 0 .6rem}
+.tip dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.28rem .8rem;margin:0;padding:.55rem 0 0;border-top:1px solid var(--line);font-size:.78rem}
+.tip dt{color:var(--muted)}
+.tip dd{margin:0;font-weight:650;text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip dd.ok{color:var(--accent)}.tip dd.no{color:var(--danger)}.tip dd.w{color:var(--win)}
+.tip-f{margin-top:.55rem;font-family:var(--mono),var(--font);font-size:.7rem;color:var(--accent)}
+.tip-e{margin-top:.55rem;padding:.4rem .55rem;border-radius:.5rem;background:var(--danger-soft);color:var(--danger);font-size:.74rem;font-weight:600;line-height:1.35}
+.tip dd.sub{grid-column:1/-1;font-weight:500;font-size:.72rem;color:var(--faint);margin-top:-.2rem;white-space:normal}
+.tip dt:empty{display:none}

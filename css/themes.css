@@ -1,0 +1,40 @@
+/* Design tokens: fonts and colour themes (dark, light, oled). Add a theme = add a [data-theme] block here + its id in js/state.js THEMES. */
+:root{
+  --font:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",Inter,system-ui,-apple-system,Roboto,"Helvetica Neue","Noto Sans","Microsoft YaHei UI","PingFang SC","Yu Gothic UI","Hiragino Sans","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono","JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;
+  --r:1rem; --r-s:.6rem;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#090b0e; --glow:rgba(182,242,60,.075); --glow2:rgba(77,163,255,.06);
+  --panel:#11151a; --panel2:#171c23; --panel3:#1f262f; --line:#242b35; --line2:#364050;
+  --text:#eef2f6; --muted:#8f9aaa; --faint:#5f6a79;
+  --accent:#b6f23c; --accent-ink:#0f1800; --accent-soft:rgba(182,242,60,.11); --accent-line:rgba(182,242,60,.35);
+  --win:#4da3ff; --win-soft:rgba(77,163,255,.1); --win-line:rgba(77,163,255,.32);
+  --danger:#ff7676; --danger-soft:rgba(255,118,118,.1);
+  --c-data:#b6f23c; --c-parity:#ffb224; --c-mirror:#4da3ff; --c-spare:#b78bff; --c-reserved:#ff6b8b; --c-unused:#566170;
+  --shadow:0 1px 0 rgba(255,255,255,.035) inset,0 24px 48px -28px rgba(0,0,0,.8);
+}
+[data-theme=light]{
+  color-scheme:light;
+  --bg:#eef1ec; --glow:rgba(134,196,0,.16); --glow2:rgba(47,134,240,.08);
+  --panel:#ffffff; --panel2:#f5f7f2; --panel3:#e9ede5; --line:#dde3d7; --line2:#c3ccbb;
+  --text:#151a10; --muted:#5a6553; --faint:#8b9584;
+  --accent:#4a7400; --accent-ink:#ffffff; --accent-soft:rgba(110,160,0,.13); --accent-line:rgba(90,140,0,.4);
+  --win:#1668d6; --win-soft:rgba(22,104,214,.08); --win-line:rgba(22,104,214,.3);
+  --danger:#cf3b3b; --danger-soft:rgba(207,59,59,.08);
+  --c-data:#8ccb0a; --c-parity:#f09a00; --c-mirror:#2f86f0; --c-spare:#9466ea; --c-reserved:#ef4f74; --c-unused:#b3bbc4;
+  --shadow:0 16px 36px -24px rgba(40,55,15,.35);
+}
+/* OLED: true black everywhere so the pixels stay off — no glows, no shadows, slightly dimmer text. */
+[data-theme=oled]{
+  color-scheme:dark;
+  --bg:#000; --glow:transparent; --glow2:transparent;
+  --panel:#000; --panel2:#000; --panel3:#0e1013; --line:#1c2026; --line2:#2d343d;
+  --text:#e6eaee; --muted:#88929f; --faint:#58616d;
+  --accent:#b6f23c; --accent-ink:#0f1800; --accent-soft:rgba(182,242,60,.08); --accent-line:rgba(182,242,60,.38);
+  --win:#4da3ff; --win-soft:rgba(77,163,255,.07); --win-line:rgba(77,163,255,.34);
+  --danger:#ff7676; --danger-soft:rgba(255,118,118,.08);
+  --c-data:#b6f23c; --c-parity:#ffb224; --c-mirror:#4da3ff; --c-spare:#b78bff; --c-reserved:#ff6b8b; --c-unused:#4a535f;
+  --shadow:none;
+}
